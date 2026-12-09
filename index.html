@@ -1,358 +1,99 @@
-<!DOCTYPE html>
-<html lang="ja">
-<head>
+<!doctype html>
+<html lang="ja"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>応募者対応スイムレーン図</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<style id="css">
-/* VOICE work: 社内で共有する選考業務の手順図。静かで正確に
-   IDEA 業務マニュアルに綴じるスイムレーン図。担当ごとの列を上から下へたどる。画面上で書き換えられる
-   PICTURE 3レーンのスイムレーン図そのもの。判定はオレンジ枠、不合格は最下段へ集約
-   COLOUR 白地、サスティナのネイビー、グレー、テラコッタオレンジは判定と編集の印に
-   TYPE Noto Sans JP 700 見出し + Noto Sans JP 本文（Meiryo UI フォールバック）
-   LAYOUT 題、編集バー、図を全幅で。レーン見出しは上部に固定。600px以下は文字を詰めて3列維持 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10161f);--ink:light-dark(#1a2230,#e8ecf2);--sub:light-dark(#5b6472,#a3acb9);--navy:light-dark(#1f3a5f,#2a4a74);--line:light-dark(#d9dde3,#2c3644);--card:light-dark(#ffffff,#16202c);--edge:light-dark(#7b8796,#7f8b9b);--org:#e26000;--orgt:light-dark(#fbeee4,#3a2414);--la:light-dark(#f3f4f6,#151c26);--lb:light-dark(#edf2f8,#142033);--lc:light-dark(#f6f2ee,#1c1a1a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Meiryo UI","Hiragino Sans",sans-serif;overflow-x:clip}
-.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
-.wrap{max-width:1120px;margin:0 auto}
-h1,h2{line-height:1.2;letter-spacing:-.01em;margin:0;text-wrap:balance}
-h1{font-size:clamp(28px,4vw,42px);font-weight:700}
-h2{font-size:clamp(20px,2.4vw,26px);margin-bottom:14px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.top{padding-bottom:12px}
-.lead{color:var(--sub);margin:10px 0 0;max-width:48em;white-space:pre-wrap}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:14px;color:var(--sub)}
-.legend span{display:inline-flex;align-items:center;gap:6px}
-.lg{width:22px;height:14px;border-radius:3px;border:1.5px solid var(--line);background:var(--card)}
-.lg.d{border-color:var(--org);background:var(--orgt)}
-.lg.s{border-radius:7px;background:var(--navy);border-color:var(--navy)}
-.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:var(--card)}
-.bar .msg{font-size:14px;color:var(--sub);flex:1 1 220px}
-.bar .msg.warn{color:var(--org);font-weight:500}
-.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer}
-.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
-.btn.dan{color:#c2410c;border-color:color-mix(in srgb,#c2410c 50%,var(--line))}
-.btn:disabled{opacity:.45;cursor:default}
-.btn:focus-visible,.n:focus-visible,.ph:focus-visible,.ed:focus-visible{outline:3px solid var(--org);outline-offset:2px}
-.sw{position:relative}
-.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px}
-.heads{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0}
-.heads div{border-radius:8px;padding:10px 8px;text-align:center;font-weight:700;font-size:15px;color:#fff}
-.h0{background:#5f6772}.h1{background:var(--navy)}.h2{background:#9a4a22}
-.heads small{display:block;font-weight:400;font-size:13px;opacity:.85}
-.bg{position:absolute;left:0;right:0;top:0;bottom:0;z-index:0}
-.bg div{border-radius:8px}
-.bg .b0{background:var(--la)}.bg .b1{background:var(--lb)}.bg .b2{background:var(--lc)}
-#edges{position:absolute;left:0;top:0;z-index:1;pointer-events:none;overflow:visible}
-.grid{position:relative;z-index:2;row-gap:24px;padding:16px 0 24px}
-.ph{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
-.ph b{display:inline-block;background:var(--ink);color:var(--bg);border-radius:4px;padding:2px 10px;font-size:14px;font-weight:700}
-.ph span{font-size:13px;color:var(--sub);margin-left:8px}
-.ph.ng b{background:var(--org);color:#fff}
-.n{justify-self:center;width:min(100%,230px);background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;text-align:center;font-size:14px;line-height:1.45}
-.n .t{font-weight:500}
-.n .d{display:block;font-size:13px;color:var(--sub);margin-top:2px}
-.n.start,.n.end{background:var(--navy);border-color:var(--navy);color:#fff;border-radius:22px}
-.n.start .d,.n.end .d{color:#d6dfeb}
-.n.dec{border-color:var(--org);background:var(--orgt)}
-.n .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--org);margin-bottom:2px}
-.n .ng{display:block;font-size:12px;color:var(--org);margin-top:4px;font-weight:500}
-#edges text{font-size:12px;fill:var(--org);font-weight:500;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
-.editing .n,.editing .ph,.editing .ed{cursor:pointer;outline:1.5px dashed color-mix(in srgb,var(--org) 55%,transparent);outline-offset:3px}
-.editing .n:hover,.editing .ph:hover,.editing .ed:hover{outline-style:solid;outline-color:var(--org)}
-.addend{display:none;grid-column:1/-1;justify-self:start}
-.editing .addend{display:block}
-.tbl{overflow-x:auto}
-table{border-collapse:collapse;width:100%}
-th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
-th{font-weight:500;color:var(--sub);font-size:14px}
-td:first-child{font-weight:700;white-space:nowrap}
-td ul{margin:0;padding-left:1.1em}
-.auto{font-size:13px;color:var(--sub);margin:-6px 0 12px}
-.open{border-top:1px solid var(--line)}
-.open ul{margin:0;padding-left:1.2em}
-.edrow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.editbtn{display:none}
-.editing .editbtn{display:inline-block}
-dialog{width:min(520px,calc(100vw - 32px));border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:20px}
-dialog::backdrop{background:rgba(10,16,24,.45)}
-dialog h3{margin:0 0 14px;font-size:18px}
-.f{display:block;margin-bottom:12px;font-size:14px;color:var(--sub)}
-.f input[type=text],.f select,.f textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
-.f textarea{min-height:140px;resize:vertical}
-.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-bottom:14px}
-.chk input{width:20px;height:20px;margin-top:2px;flex:none}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.acts.end{justify-content:flex-end;border-top:1px solid var(--line);padding-top:12px;margin-top:14px}
-@media(max-width:600px){.cols{column-gap:6px}.heads div{font-size:13px;padding:8px 4px}.heads small{font-size:12px}.n{padding:6px 5px;font-size:13px}.n .d{font-size:12px}.ph span{display:block;margin:4px 0 0}table,thead,tbody,tr,td,th{display:block}thead{display:none}tr{padding:10px 0;border-bottom:1px solid var(--line)}td{border:0;padding:4px 0}}
+<meta name="robots" content="noindex, nofollow"><title>応募者対応フロー</title>
+<style>
+:root{--navy:#1F3558;--navy2:#4F6D9A;--grey:#EEF1F6;--grey2:#8A94A6;--orange:#E26000;--ink:#222;--bg:#F7F7F9;--sel:#2B7FFF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Meiryo UI","Yu Gothic UI","Hiragino Sans",sans-serif}
+body.dragging-now{user-select:none;cursor:grabbing}
+.wrap{max-width:1500px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:22px;color:var(--navy);margin:0 0 4px;cursor:text}
+.sub{font-size:12.5px;color:#555;margin:0 0 12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;align-items:center}
+.tab{border:1px solid #C9D0DC;background:#fff;color:var(--navy);padding:6px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tab.add{border-style:dashed;color:#556}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border:1px solid #E1E4EA;border-radius:10px;padding:8px 10px;margin:0 0 8px}
+.toolbar .sep{width:1px;height:22px;background:#DDE1E8}
+button.b{font-family:inherit;font-size:12.5px;border:1px solid #C9D0DC;background:#fff;color:var(--navy);border-radius:6px;padding:5px 10px;cursor:pointer}
+button.b:hover{background:var(--grey)}
+button.b:disabled{opacity:.4;cursor:default}
+button.b.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+button.b.danger{color:#B3261E}
+.dirty{font-size:12px;color:var(--orange);font-weight:700}
+.clean{font-size:12px;color:#2E7D32}
+.help{font-size:12px;color:#555;line-height:1.7;margin:0 0 10px}
+.help b{color:var(--navy)}
+.banner{background:#FFF4E5;border:1px solid #F5C27A;border-radius:8px;padding:6px 12px;font-size:12.5px;margin:0 0 8px;display:flex;gap:12px;align-items:center}
+.scroll{overflow:auto;background:#fff;border-radius:12px;border:1px solid #E1E4EA}
+.board{position:relative}
+.board.connecting{cursor:crosshair}
+.lane{position:absolute;top:20px;background:var(--grey);border-radius:12px;z-index:1}
+.lane.dragging{z-index:30;opacity:.85;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+.lane .hd{position:absolute;inset:0 0 auto 0;height:170px;cursor:grab}
+.lane .ic{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:84px;height:84px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.lane .nm{position:absolute;top:106px;left:0;right:0;text-align:center;font-weight:700;font-size:17px;color:var(--navy);padding:0 8px}
+.lane .rl{position:absolute;top:134px;left:0;right:0;text-align:center;font-size:11.5px;color:#667;padding:0 8px;min-height:14px}
+.lc{position:absolute;top:6px;right:8px;display:flex;gap:4px;opacity:0;transition:opacity .12s}
+.lane:hover .lc{opacity:1}
+.mini{width:22px;height:22px;border-radius:50%;border:1px solid #B8C0CE;background:#fff;color:var(--navy);font-size:13px;line-height:18px;padding:0;cursor:pointer;font-family:inherit}
+.mini:hover{background:var(--navy);color:#fff}
+.mini.x:hover{background:#B3261E;border-color:#B3261E}
+.axis-title{position:absolute;left:0;top:26px;width:120px;text-align:center;font-size:12px;color:var(--grey2);font-weight:700}
+.axis-line{position:absolute;left:94px;width:2px;background:#C5CBD6}
+.axis-line::after{content:"";position:absolute;bottom:-2px;left:-5px;border:6px solid transparent;border-top:9px solid #C5CBD6;border-bottom:0}
+.axrow{position:absolute;left:0;width:86px;height:66px;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;cursor:grab}
+.axrow.dragging{z-index:30;background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.2);border-radius:6px}
+.axrow .lb{font-size:12.5px;font-weight:700;color:var(--navy);line-height:1.3;min-height:16px;padding-right:2px;white-space:pre-line}
+.axrow .lb:empty::before{content:"時期を入力";color:#C3C9D4;font-weight:400;font-size:11px}
+.rc{display:flex;gap:4px;margin-top:4px;opacity:0;transition:opacity .12s}
+.axrow:hover .rc{opacity:1}
+.cell{position:absolute;width:200px;height:66px;z-index:2;border-radius:6px}
+.cell .addb{display:none;position:absolute;inset:0;margin:auto;width:30px;height:30px;border-radius:50%;border:1.5px dashed var(--navy2);background:#fff;color:var(--navy2);font-size:18px;line-height:24px;cursor:pointer;padding:0}
+.cell:hover{background:rgba(79,109,154,.07)}
+.cell:hover .addb{display:block}
+svg.lines{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+svg .hit{pointer-events:stroke;cursor:pointer;stroke:transparent;stroke-width:14;fill:none}
+.node{position:absolute;z-index:4;cursor:grab}
+.node.dragging{z-index:40;opacity:.85;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.node .body{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12.5px;line-height:1.4;padding:6px 10px;color:#fff;background:var(--navy2);overflow:hidden}
+.node.task .body{border-radius:4px}
+.node.end .body{background:var(--navy);border-radius:999px;font-weight:700}
+.node.decision .body{background:var(--orange);clip-path:polygon(0 50%,50% 0,100% 50%,50% 100%);font-weight:700;padding:0 34px}
+.node small{display:block;font-size:10.5px;opacity:.92;font-weight:400}
+.node.q:not(.decision) .body{outline:2px dashed var(--orange);outline-offset:2px;overflow:visible}
+.node.sel:not(.decision) .body{outline:3px solid var(--sel);outline-offset:2px}
+.node.sel.decision{filter:drop-shadow(0 0 0 var(--sel)) drop-shadow(0 0 3px var(--sel)) drop-shadow(0 0 3px var(--sel))}
+.node.conn-src:not(.decision) .body{outline:3px dashed #2E7D32;outline-offset:2px}
+.node textarea{position:absolute;z-index:6;inset:0;width:100%;height:100%;font:inherit;font-size:12.5px;padding:6px;border:2px solid var(--sel);border-radius:4px;resize:none}
+.tag{position:absolute;z-index:5;font-size:10px;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--navy2);border-radius:3px;padding:0 4px;line-height:15px;pointer-events:none}
+.qs{position:absolute;z-index:5;display:flex;gap:4px;pointer-events:none}
+.qb{font-size:10px;font-weight:700;color:#fff;background:var(--orange);border-radius:999px;padding:0 6px;line-height:16px;white-space:nowrap}
+.lab{position:absolute;z-index:5;transform:translate(-50%,-50%);font-size:12px;font-weight:700;background:#fff;border:2px solid #222;border-radius:4px;padding:1px 10px;white-space:nowrap;cursor:pointer}
+.lab.ng{border-color:var(--orange);color:var(--orange)}
+.lab.sel{border-color:var(--sel);color:var(--sel)}
+.drop{position:absolute;z-index:20;border:2px dashed var(--sel);background:rgba(43,127,255,.12);border-radius:6px;pointer-events:none}
+.drop.swap{border-color:var(--orange);background:rgba(226,96,0,.14)}
+.ftb{position:absolute;z-index:50;display:flex;gap:6px;align-items:center;background:#fff;border:1px solid #B8C0CE;border-radius:8px;padding:5px 7px;box-shadow:0 4px 16px rgba(0,0,0,.18);font-size:12px;white-space:nowrap}
+.ftb input,.ftb select{font-family:inherit;font-size:12px;border:1px solid #C9D0DC;border-radius:5px;padding:3px 6px}
+.edit-inline{font:inherit;color:#222;border:2px solid var(--sel);border-radius:4px;padding:1px 4px;width:100%;background:#fff;text-align:center}
+.notes{margin-top:16px;background:#fff;border:1px solid #E1E4EA;border-radius:12px;padding:14px 18px;font-size:13px}
+.notes h2{font-size:14px;margin:0 0 8px;color:var(--navy)}
+.notes table{border-collapse:collapse;width:100%}
+.notes th,.notes td{border:1px solid #DDE1E8;padding:6px 10px;text-align:left;vertical-align:top}
+.notes th{background:var(--grey);color:var(--navy)}
+.notes td[contenteditable]:focus{outline:2px solid var(--sel);background:#F4F8FF}
+.toast{position:fixed;left:16px;bottom:16px;z-index:100;background:#222;color:#fff;font-size:13px;padding:8px 14px;border-radius:8px;display:flex;gap:12px;align-items:center}
+.toast button{background:none;border:1px solid #888;color:#fff;border-radius:5px;cursor:pointer;font-family:inherit;padding:2px 8px}
 </style>
-</head>
+<style>.node,.lane .hd,.axrow{cursor:default}.lane .hd{cursor:default}h1{cursor:default}.scroll{-webkit-overflow-scrolling:touch}.axrow .lb:empty::before{content:none}.hint{display:none;font-size:12px;color:#555;margin:0 0 6px}@media(max-width:860px){.hint{display:block}}</style></head>
 <body>
-<div id="root"><p class="band">読み込み中…</p></div>
-<dialog id="dlg"></dialog>
-<script id="state" type="application/json">{"title":"応募者対応フロー（スイムレーン図）","lead":"応募から内定まで、応募者・応募業務担当・面接担当の3者が「誰が、いつ、何をするか」を整理しました。各判定で不合格となった場合は、最下段の「不合格の場合」に進みます。","lanes":[{"n":"応募者","s":"","r":"—"},{"n":"応募業務担当","s":"連絡・日程調整","r":"受付連絡は当日〜翌営業日。判定から連絡までを止めない"},{"n":"面接担当","s":"判定・面接","r":"判定結果と評価シートを、すぐに応募業務担当へ渡す"}],"items":[{"p":"応募","s":"応募から書類選考まで"},{"id":1,"l":0,"t":"en転職で応募","k":"start"},{"id":6,"l":1,"t":"基準に基づき判断","d":"書類選考の基準で判定","k":"dec"},{"id":3,"l":1,"t":"受付連絡を送る","d":"選考の流れを伝える"},{"id":4,"l":0,"t":"受付連絡を受け取る","side":1},{"p":"0次 オンラインテスト（適性検査）","s":"受検案内から判定まで"},{"id":7,"l":1,"t":"オンラインテストを案内","d":"受検URL・期限・所要時間"},{"id":8,"l":0,"t":"オンラインテストを受検"},{"id":9,"l":1,"t":"結果を回収し共有","d":"Slackへアップして面接担当へ共有"},{"id":10,"l":2,"t":"検査結果を判定","k":"dec"},{"p":"1次 ペーパー＆面接","s":"日程調整から判定まで"},{"id":11,"l":1,"t":"1次の日程を調整・案内","d":"オンライン面接のURLを送る"},{"id":12,"l":0,"t":"日程を確定し、オンライン面接に参加"},{"id":13,"l":2,"t":"ペーパー＆オンライン面接を実施","d":"録画し、評価シートに記入"},{"id":25,"l":2,"t":"面接動画をSlackへアップ","d":"他メンバーの判断を仰ぐ"},{"id":14,"l":2,"t":"1次の合否を判定","d":"メンバーの意見を踏まえる","k":"dec"},{"p":"2次 面接","s":"日程調整から最終判定まで"},{"id":15,"l":1,"t":"2次の日程を調整・案内","d":"URLを送り、1次の評価を引き継ぐ"},{"id":16,"l":0,"t":"日程を確定し、オンライン面接に参加"},{"id":17,"l":2,"t":"2次オンライン面接を実施","d":"面接を録画する"},{"id":24,"l":2,"t":"面接動画をSlackへアップ","d":"他メンバーの判断を仰ぐ"},{"id":18,"l":2,"t":"最終判定","d":"メンバーの意見を踏まえる","k":"dec"},{"p":"内定","s":"通知から承諾確認まで"},{"id":19,"l":1,"t":"内定通知・条件提示","d":"承諾期限も伝える"},{"id":20,"l":0,"t":"内定の諾否を回答"},{"id":21,"l":1,"t":"承諾を確認し入社準備","k":"end"},{"p":"不合格の場合","s":"各判定で不合格になったとき","ng":1},{"id":22,"l":1,"t":"不合格を連絡","d":"書類は返却または破棄し記録"},{"id":23,"l":0,"t":"結果を受け取る","k":"end"}],"notes":["書類選考の判断基準（資格・経験・勤務条件など）","各段階の連絡期限（例：判定から◯営業日以内に結果を連絡）","1次と2次で面接担当を分けるか（例：1次は現場リーダー、2次は院長）","辞退・日程調整ができない場合の扱い"]}</script>
-<script id="app">
-{
-const HEAD='<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta name="robots" content="noindex, nofollow">\n<title>応募者対応スイムレーン図</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">\n';
-const KINDS=[['','作業'],['dec','判定'],['start','開始'],['end','終了']];
-const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let S=JSON.parse(document.getElementById('state').textContent);
-const saved=JSON.stringify(S);
-let hist=[],editing=false,artifact=null,busy=false,note='';
-const root=document.getElementById('root'),dlg=document.getElementById('dlg');
-const dirty=()=>JSON.stringify(S)!==saved;
-const snap=()=>{hist.push(JSON.stringify(S));if(hist.length>50)hist.shift()};
-const newId=()=>S.items.reduce((m,x)=>x.id>m?x.id:m,0)+1;
-const isStep=x=>x&&x.id!=null;
+<div class="wrap" id="app"><h1 id="ttl">応募者対応フロー(スイムレーン図)</h1><p class="sub">横軸＝担当、縦軸＝時間軸（選考の順）。判定で不合格の場合は、最下段の「X1 不合格連絡」へ進みます。</p><p class="hint">図は横にスクロールして見られます。</p><div class="scroll"><div class="board" id="board" style="width:830px;height:2518px"><div class="axis-title">時間軸</div><div class="axis-line" style="top:180px;height:2326px"></div><div class="axrow" style="top:200px"><div class="lb">応募</div></div><div class="axrow" style="top:304px"><div class="lb">書類選考</div></div><div class="axrow" style="top:408px"><div class="lb"></div></div><div class="axrow" style="top:512px"><div class="lb">オンライン
+テスト</div></div><div class="axrow" style="top:616px"><div class="lb"></div></div><div class="axrow" style="top:720px"><div class="lb"></div></div><div class="axrow" style="top:824px"><div class="lb">判定</div></div><div class="axrow" style="top:928px"><div class="lb">1次面接</div></div><div class="axrow" style="top:1032px"><div class="lb"></div></div><div class="axrow" style="top:1136px"><div class="lb"></div></div><div class="axrow" style="top:1240px"><div class="lb"></div></div><div class="axrow" style="top:1344px"><div class="lb">判定</div></div><div class="axrow" style="top:1448px"><div class="lb">2次 面接</div></div><div class="axrow" style="top:1552px"><div class="lb"></div></div><div class="axrow" style="top:1656px"><div class="lb"></div></div><div class="axrow" style="top:1760px"><div class="lb"></div></div><div class="axrow" style="top:1864px"><div class="lb">最終判定</div></div><div class="axrow" style="top:1968px"><div class="lb">内定</div></div><div class="axrow" style="top:2072px"><div class="lb"></div></div><div class="axrow" style="top:2176px"><div class="lb">入社準備</div></div><div class="axrow" style="top:2280px"><div class="lb">不合格時</div></div><div class="axrow" style="top:2384px"><div class="lb"></div></div><div class="lane" style="left:120px;width:218px;height:2478px"><div class="hd"><div class="ic"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="24" r="9" fill="none" stroke="#1F3558" stroke-width="2.4"></circle><path d="M14 54c2-11 9-16 18-16s16 5 18 16" fill="none" stroke="#1F3558" stroke-width="2.4" stroke-linecap="round"></path></svg></div><div class="nm">応募者</div><div class="rl">en転職経由</div></div></div><div class="lane" style="left:350px;width:218px;height:2478px"><div class="hd"><div class="ic"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="24" r="9" fill="none" stroke="#1F3558" stroke-width="2.4"></circle><path d="M14 54c2-11 9-16 18-16s16 5 18 16" fill="none" stroke="#1F3558" stroke-width="2.4" stroke-linecap="round"></path></svg></div><div class="nm">応募業務担当</div><div class="rl">連絡・日程調整</div></div></div><div class="lane" style="left:580px;width:218px;height:2478px"><div class="hd"><div class="ic"><svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true"><circle cx="32" cy="24" r="9" fill="none" stroke="#1F3558" stroke-width="2.4"></circle><path d="M14 54c2-11 9-16 18-16s16 5 18 16" fill="none" stroke="#1F3558" stroke-width="2.4" stroke-linecap="round"></path></svg></div><div class="nm">面接者</div><div class="rl">北野・福永</div></div></div><svg class="lines" width="830" height="2518" viewBox="0 0 830 2518"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#222"></path></marker><marker id="ars" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2B7FFF"></path></marker></defs><path d="M335.0 233.0 L365.0 233.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M465.0 266.0 L465.0 290.0 L235.0 290.0 L235.0 304.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M335.0 337.0 L365.0 337.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M565.0 337.0 L695.0 337.0 L695.0 399.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M595.0 441.0 L565.0 441.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M695.0 483.0 L695.0 545.0 L565.0 545.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M365.0 545.0 L235.0 545.0 L235.0 616.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M335.0 649.0 L465.0 649.0 L465.0 720.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M565.0 753.0 L695.0 753.0 L695.0 815.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M595.0 857.0 L565.0 857.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M695.0 899.0 L695.0 961.0 L565.0 961.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M365.0 961.0 L235.0 961.0 L235.0 1032.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M335.0 1065.0 L695.0 1065.0 L695.0 1136.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M695.0 1202.0 L695.0 1240.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M695.0 1306.0 L695.0 1335.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M695.0 1419.0 L695.0 1481.0 L565.0 1481.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M595.0 1377.0 L565.0 1377.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M365.0 1481.0 L235.0 1481.0 L235.0 1552.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M335.0 1585.0 L695.0 1585.0 L695.0 1656.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M695.0 1722.0 L695.0 1760.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M695.0 1826.0 L695.0 1855.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M695.0 1939.0 L695.0 2001.0 L565.0 2001.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M595.0 1897.0 L565.0 1897.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M365.0 2001.0 L235.0 2001.0 L235.0 2072.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M335.0 2105.0 L465.0 2105.0 L465.0 2187.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path><path d="M365.0 2313.0 L235.0 2313.0 L235.0 2395.0" fill="none" stroke="#222" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#ar)"></path></svg><div class="node end" style="left:135px;top:211px;width:200px;height:44px"><div class="body"><div>en転職で応募</div></div><span class="tag" style="left:-4px;top:-9px">A0</span></div><div class="node task" style="left:365px;top:200px;width:200px;height:66px"><div class="body"><div>受付連絡を送る<small>履歴書・職務経歴書の提出を依頼</small></div></div><span class="tag" style="left:-4px;top:-9px">A1</span></div><div class="node task" style="left:135px;top:304px;width:200px;height:66px"><div class="body"><div>受付連絡を受け取る<small>履歴書・職務経歴書を送る</small></div></div><span class="tag" style="left:-4px;top:-9px">A2</span></div><div class="node task" style="left:365px;top:304px;width:200px;height:66px"><div class="body"><div>書類を受領次第Slackで共有<small>北野・福永をメンション</small></div></div><span class="tag" style="left:-4px;top:-9px">A3</span></div><div class="node decision" style="left:595px;top:399px;width:200px;height:84px"><div class="body"><div>書類選考<small>北野・福永</small></div></div><span class="tag" style="left:60px;top:-9px">A4</span></div><div class="node end" style="left:365px;top:419px;width:200px;height:44px"><div class="body"><div>不合格連絡へ<small>(→X1)</small></div></div><span class="tag" style="left:-4px;top:-9px">A4</span></div><div class="node task" style="left:365px;top:512px;width:200px;height:66px"><div class="body"><div>書類選考合格者へ<small>オンラインテスト(適性検査)を案内</small><small>受験URL・期限・所要時間など</small></div></div><span class="tag" style="left:-4px;top:-9px">B1</span></div><div class="node task" style="left:135px;top:616px;width:200px;height:66px"><div class="body"><div>オンラインテスト(適性検査)を受験</div></div><span class="tag" style="left:-4px;top:-9px">B2</span></div><div class="node task" style="left:365px;top:720px;width:200px;height:66px"><div class="body"><div>結果を回収</div></div><span class="tag" style="left:-4px;top:-9px">B3</span></div><div class="node decision" style="left:595px;top:815px;width:200px;height:84px"><div class="body"><div>適性検査結果の判断<small>北野・福永</small></div></div><span class="tag" style="left:60px;top:-9px">B4</span></div><div class="node end" style="left:365px;top:835px;width:200px;height:44px"><div class="body"><div>不合格連絡へ<small>(→X1)</small></div></div><span class="tag" style="left:-4px;top:-9px">B4</span></div><div class="node task" style="left:365px;top:928px;width:200px;height:66px"><div class="body"><div>1次の日程を調整・案内<small>オンライン面接のURLを送る</small></div></div><span class="tag" style="left:-4px;top:-9px">C1</span></div><div class="node task" style="left:135px;top:1032px;width:200px;height:66px"><div class="body"><div>日程を確定し、<small>オンライン面接に参加</small></div></div><span class="tag" style="left:-4px;top:-9px">C2</span></div><div class="node task" style="left:595px;top:1136px;width:200px;height:66px"><div class="body"><div>ペーパー＆オンライン面接を実施<small>録画し、評価シートに記入</small></div></div><span class="tag" style="left:-4px;top:-9px">C3</span></div><div class="node task" style="left:595px;top:1240px;width:200px;height:66px"><div class="body"><div>面接動画をSlackへアップ<small>他メンバーの判断を仰ぐ</small></div></div><span class="tag" style="left:-4px;top:-9px">C4</span></div><div class="node decision" style="left:595px;top:1335px;width:200px;height:84px"><div class="body"><div>1次の合否<small>メンバーの意見を踏まえる</small></div></div><span class="tag" style="left:60px;top:-9px">C5</span></div><div class="node end" style="left:365px;top:1355px;width:200px;height:44px"><div class="body"><div>不合格連絡へ<small>(→X1)</small></div></div><span class="tag" style="left:-4px;top:-9px">C5</span></div><div class="node task" style="left:365px;top:1448px;width:200px;height:66px"><div class="body"><div>2次の日程を調整・案内<small>URLを送り、1次の評価を引き継ぐ</small></div></div><span class="tag" style="left:-4px;top:-9px">D1</span></div><div class="node task" style="left:135px;top:1552px;width:200px;height:66px"><div class="body"><div>日程を確定し、<small>オンライン面接に参加</small></div></div><span class="tag" style="left:-4px;top:-9px">D2</span></div><div class="node task" style="left:595px;top:1656px;width:200px;height:66px"><div class="body"><div>2次オンライン面接を実施<small>録画する</small></div></div><span class="tag" style="left:-4px;top:-9px">D3</span></div><div class="node task" style="left:595px;top:1760px;width:200px;height:66px"><div class="body"><div>面接動画をSlackへアップ<small>他メンバーの判断を仰ぐ</small></div></div><span class="tag" style="left:-4px;top:-9px">D4</span></div><div class="node decision" style="left:595px;top:1855px;width:200px;height:84px"><div class="body"><div>最終判定<small>メンバーの意見を踏まえる</small></div></div><span class="tag" style="left:60px;top:-9px">D5</span></div><div class="node end" style="left:365px;top:1875px;width:200px;height:44px"><div class="body"><div>不合格連絡へ<small>(→X1)</small></div></div><span class="tag" style="left:-4px;top:-9px">D5</span></div><div class="node task" style="left:365px;top:1968px;width:200px;height:66px"><div class="body"><div>内定通知・条件提示<small>承諾期限も伝える</small></div></div><span class="tag" style="left:-4px;top:-9px">E1</span></div><div class="node task" style="left:135px;top:2072px;width:200px;height:66px"><div class="body"><div>内定の諾否を回答</div></div><span class="tag" style="left:-4px;top:-9px">E2</span></div><div class="node end" style="left:365px;top:2187px;width:200px;height:44px"><div class="body"><div>承諾を確認し入社準備</div></div><span class="tag" style="left:-4px;top:-9px">E3</span></div><div class="node task" style="left:365px;top:2280px;width:200px;height:66px"><div class="body"><div>不合格を連絡<small>書類は返却または破棄し記録</small></div></div><span class="tag" style="left:-4px;top:-9px">X1</span></div><div class="node end" style="left:135px;top:2395px;width:200px;height:44px"><div class="body"><div>結果を受け取る</div></div><span class="tag" style="left:-4px;top:-9px">X1</span></div><div class="lab ng" style="left:580px;top:441px">不合格</div><div class="lab " style="left:630px;top:545px">合格</div><div class="lab ng" style="left:580px;top:857px">不合格</div><div class="lab " style="left:630px;top:961px">合格</div><div class="lab " style="left:630px;top:1481px">合格</div><div class="lab ng" style="left:580px;top:1377px">不合格</div><div class="lab " style="left:630px;top:2001px">合格</div><div class="lab ng" style="left:580px;top:1897px">不合格</div></div></div></div>
 
-function edges(){
-const out=[];let prev=null;
-S.items.forEach(x=>{
-if(!isStep(x)){if(x.ng)prev=null;return}
-if(prev)out.push([prev.id,x.id,prev.k==='dec'?'合格':'']);
-if(!x.side)prev=x.k==='end'?null:x;
-});
-return out;
-}
 
-function render(){
-let r=0,g='';
-S.items.forEach((x,i)=>{
-r++;
-if(!isStep(x)){g+=`<div class="ph${x.ng?' ng':''}" data-i="${i}" style="grid-row:${r}"${editing?' tabindex="0" role="button"':''}><b>${esc(x.p)}</b><span>${esc(x.s)}</span></div>`;return}
-const k=x.k||'task';
-g+=`<div class="n ${k}" id="n${x.id}" data-i="${i}" role="listitem" aria-label="${esc(S.lanes[x.l]?.n)}：${esc(x.t)}" style="grid-row:${r};grid-column:${x.l+1}"${editing?' tabindex="0"':''}>`+
-(k==='dec'?'<span class="tag">判定</span><br>':'')+`<span class="t">${esc(x.t)}</span>`+(x.d?`<span class="d">${esc(x.d)}</span>`:'')+
-(k==='dec'?'<span class="ng">不合格 → 最下段へ</span>':'')+`</div>`;
-});
-g+=`<div class="addend" style="grid-row:${r+1}"><button class="btn" type="button" data-act="addphase">＋ 最後に段階を追加</button> <button class="btn" type="button" data-act="addstep">＋ 最後にステップを追加</button></div>`;
-const tbl=S.lanes.map((ln,li)=>{
-const ts=[...new Set(S.items.filter(x=>isStep(x)&&x.l===li).map(x=>x.t))];
-return `<tr><td>${esc(ln.n)}</td><td><ul>${ts.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></td><td>${esc(ln.r)}</td></tr>`;
-}).join('');
-const d=dirty();
-const msg=note||(editing?(d?(artifact?'未保存の変更があります。「保存」で全員の表示に反映されます。':'未保存の変更があります。「HTMLをダウンロード」で保存し、GitHubにアップロードしてください。'):'箱・段階名・担当名・タイトルをクリックすると編集できます。'):'');
-root.innerHTML=`
-<header class="band top"><div class="wrap">
-<h1 class="ed" data-act="head"${editing?' tabindex="0" role="button"':''}>${esc(S.title)}</h1>
-<p class="lead">${esc(S.lead)}</p>
-<div class="legend"><span><i class="lg s"></i>開始・終了</span><span><i class="lg"></i>作業</span><span><i class="lg d"></i>判定（不合格時は最下段へ）</span></div>
-</div></header>
-<main class="band" style="padding-top:0"><div class="wrap">
-<div class="bar">
-${editing?`<button class="btn pri" type="button" data-act="save" ${d&&!busy?'':'disabled'}>${busy?'保存中…':(artifact?'保存':'HTMLをダウンロード')}</button>
-<button class="btn" type="button" data-act="undo" ${hist.length?'':'disabled'}>元に戻す</button>
-<button class="btn" type="button" data-act="discard" ${d?'':'disabled'}>変更を破棄</button>
-<button class="btn" type="button" data-act="done">編集を終える</button>`:`<button class="btn" type="button" data-act="edit">編集する</button>`}
-<span class="msg${d||note?' warn':''}" role="status">${esc(msg)}</span>
-</div>
-<div class="cols heads">${S.lanes.map((ln,i)=>`<div class="h${i} ed" data-act="lane" data-l="${i}"${editing?' tabindex="0" role="button"':''}>${esc(ln.n)}${ln.s?`<small>${esc(ln.s)}</small>`:''}</div>`).join('')}</div>
-<div class="sw" id="sw">
-<div class="cols bg" aria-hidden="true"><div class="b0"></div><div class="b1"></div><div class="b2"></div></div>
-<svg id="edges" aria-hidden="true"></svg>
-<div class="cols grid" id="grid" role="list" aria-label="スイムレーン図">${g}</div>
-</div>
-</div></main>
-<section class="band" style="padding-top:0"><div class="wrap">
-<h2>担当ごとのやること</h2>
-<p class="auto">「主な作業」は図のステップから自動で作られます。「守ること」は担当名をクリックして編集します。</p>
-<div class="tbl"><table><thead><tr><th>担当</th><th>主な作業</th><th>守ること</th></tr></thead><tbody>${tbl}</tbody></table></div>
-</div></section>
-<section class="band open"><div class="wrap">
-<div class="edrow"><h2>運用に合わせて決めること</h2><button class="btn editbtn" type="button" data-act="notes">項目を編集</button></div>
-<ul>${S.notes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
-</div></section>`;
-root.classList.toggle('editing',editing);
-const sw=document.getElementById('sw');
-ro.disconnect();ro.observe(sw);draw();
-}
 
-function draw(){
-const sw=document.getElementById('sw'),svg=document.getElementById('edges');
-if(!sw||!svg)return;
-const b=sw.getBoundingClientRect(),W=b.width,H=b.height;
-svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-let s='<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5L1 9" fill="none" stroke="var(--edge)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>';
-edges().forEach(([a,c,lab])=>{
-const A=document.getElementById('n'+a),C=document.getElementById('n'+c);
-if(!A||!C)return;
-const ra=A.getBoundingClientRect(),rc=C.getBoundingClientRect();
-const x1=ra.left+ra.width/2-b.left,y1=ra.bottom-b.top,x2=rc.left+rc.width/2-b.left,y2=rc.top-b.top-2;
-const my=y2-11;
-const d=Math.abs(x1-x2)<1?`M${x1} ${y1}V${y2}`:`M${x1} ${y1}V${my}H${x2}V${y2}`;
-s+=`<path d="${d}" fill="none" stroke="var(--edge)" stroke-width="1.5" marker-end="url(#ah)"/>`;
-if(lab)s+=`<text x="${x1+6}" y="${y1+15}">${esc(lab)}</text>`;
-});
-svg.innerHTML=s;
-}
-const ro=new ResizeObserver(()=>draw());
 
-function openDlg(html){
-dlg.innerHTML=html;
-if(dlg.showModal){if(!dlg.open)dlg.showModal()}else dlg.setAttribute('open','');
-const f=dlg.querySelector('input,select,textarea');if(f)f.focus();
-}
-function closeDlg(){if(dlg.close)dlg.close();else dlg.removeAttribute('open');dlg.innerHTML=''}
-const val=id=>{const e=document.getElementById(id);return e?(e.type==='checkbox'?e.checked:e.value.trim()):''};
-const laneOpts=sel=>S.lanes.map((ln,i)=>`<option value="${i}"${i===sel?' selected':''}>${esc(ln.n)}</option>`).join('');
-const moveBtns=`<div class="acts"><button class="btn" type="button" data-d="up">上へ</button><button class="btn" type="button" data-d="down">下へ</button><button class="btn" type="button" data-d="addstep">下にステップを追加</button><button class="btn" type="button" data-d="addphase">下に段階を追加</button><button class="btn dan" type="button" data-d="del">削除</button></div>`;
-const endBtns=`<div class="acts end"><button class="btn" type="button" data-d="cancel">キャンセル</button><button class="btn pri" type="button" data-d="apply">反映</button></div>`;
-let cur=null;
-
-function editItem(i){
-const x=S.items[i];cur={type:'item',i};
-if(isStep(x)){
-openDlg(`<h3>ステップを編集</h3>
-<label class="f">担当<select id="f-l">${laneOpts(x.l)}</select></label>
-<label class="f">名称<input type="text" id="f-t" value="${esc(x.t)}"></label>
-<label class="f">補足（任意）<input type="text" id="f-d" value="${esc(x.d||'')}"></label>
-<label class="f">種類<select id="f-k">${KINDS.map(([v,n])=>`<option value="${v}"${(x.k||'')===v?' selected':''}>${n}</option>`).join('')}</select></label>
-<label class="chk"><input type="checkbox" id="f-side"${x.side?' checked':''}>この後の流れにつなげない（受け取るだけの枝分かれ）</label>
-${moveBtns}${endBtns}`);
-}else{
-openDlg(`<h3>段階を編集</h3>
-<label class="f">段階名<input type="text" id="f-p" value="${esc(x.p)}"></label>
-<label class="f">補足（任意）<input type="text" id="f-s" value="${esc(x.s||'')}"></label>
-<label class="chk"><input type="checkbox" id="f-ng"${x.ng?' checked':''}>不合格の場合の段階（前の流れから矢印をつなげない）</label>
-${moveBtns}${endBtns}`);
-}
-}
-function editLane(l){
-const ln=S.lanes[l];cur={type:'lane',l};
-openDlg(`<h3>担当を編集</h3>
-<label class="f">担当名<input type="text" id="f-n" value="${esc(ln.n)}"></label>
-<label class="f">補足（任意）<input type="text" id="f-s" value="${esc(ln.s||'')}"></label>
-<label class="f">守ること<input type="text" id="f-r" value="${esc(ln.r||'')}"></label>${endBtns}`);
-}
-function editHead(){
-cur={type:'head'};
-openDlg(`<h3>タイトルと説明文を編集</h3>
-<label class="f">タイトル<input type="text" id="f-title" value="${esc(S.title)}"></label>
-<label class="f">説明文<textarea id="f-lead">${esc(S.lead)}</textarea></label>${endBtns}`);
-}
-function editNotes(){
-cur={type:'notes'};
-openDlg(`<h3>運用に合わせて決めること</h3>
-<label class="f">1行に1項目<textarea id="f-notes">${esc(S.notes.join('\n'))}</textarea></label>${endBtns}`);
-}
-
-function apply(){
-if(!cur)return;
-snap();
-if(cur.type==='item'){
-const x=S.items[cur.i];
-if(isStep(x)){
-x.l=+val('f-l');x.t=val('f-t')||'（名称未設定）';
-const d=val('f-d');if(d)x.d=d;else delete x.d;
-const k=val('f-k');if(k)x.k=k;else delete x.k;
-if(val('f-side'))x.side=1;else delete x.side;
-}else{
-x.p=val('f-p')||'（段階名未設定）';x.s=val('f-s');
-if(val('f-ng'))x.ng=1;else delete x.ng;
-}
-}else if(cur.type==='lane'){
-const ln=S.lanes[cur.l];ln.n=val('f-n')||ln.n;ln.s=val('f-s');ln.r=val('f-r');
-}else if(cur.type==='head'){
-S.title=val('f-title')||S.title;S.lead=val('f-lead');
-}else if(cur.type==='notes'){
-S.notes=val('f-notes').split('\n').map(t=>t.trim()).filter(Boolean);
-}
-note='';closeDlg();render();
-}
-
-function act(d){
-const i=cur&&cur.type==='item'?cur.i:-1;
-if(d==='cancel'){closeDlg();return}
-if(d==='apply'){apply();return}
-if(i<0)return;
-if(d==='up'&&i>0){snap();const t=S.items[i];S.items[i]=S.items[i-1];S.items[i-1]=t;closeDlg();render();return}
-if(d==='down'&&i<S.items.length-1){snap();const t=S.items[i];S.items[i]=S.items[i+1];S.items[i+1]=t;closeDlg();render();return}
-if(d==='del'){
-const x=S.items[i];
-const ok=dlg.querySelector('[data-d="del"]');
-if(ok.dataset.sure!=='1'){ok.dataset.sure='1';ok.textContent=isStep(x)?'本当に削除する':'段階名だけ削除する';return}
-snap();S.items.splice(i,1);closeDlg();render();return;
-}
-if(d==='addstep'){
-const x=S.items[i];snap();
-const n={id:newId(),l:isStep(x)?x.l:1,t:'新しいステップ'};
-S.items.splice(i+1,0,n);closeDlg();render();editItem(i+1);return;
-}
-if(d==='addphase'){snap();S.items.splice(i+1,0,{p:'新しい段階',s:''});closeDlg();render();editItem(i+1);return}
-}
-
-function buildDoc(){
-const json=JSON.stringify(S).replace(/</g,'\\u003c');
-const css=document.getElementById('css').textContent;
-const app=document.getElementById('app').textContent;
-return '<!DOCTYPE html>\n<html lang="ja">\n<head>\n'+HEAD+'<style id="css">'+css+'</style>\n</head>\n<body>\n<div id="root"><p class="band">読み込み中…</p></div>\n<dialog id="dlg"></dialog>\n<script id="state" type="application/json">'+json+'<\/script>\n<script id="app">'+app+'<\/script>\n</body>\n</html>\n';
-}
-function download(){
-try{
-const blob=new Blob([buildDoc()],{type:'text/html'});
-const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';
-document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-note='index.html をダウンロードしました。GitHubのリポジトリにアップロードすると公開ページに反映されます。';
-}catch(e){note='ダウンロードできませんでした。'}
-render();
-}
-async function save(){
-if(!dirty()||busy)return;
-if(!artifact){download();return}
-busy=true;note='';render();
-const doc=buildDoc();
-try{await artifact.publish(doc);note='保存しました。'}
-catch(e){
-const m=String(e&&(e.code||e.message)||e);
-note=/not_writer|not_granted/.test(m)?'編集権限がないため保存できません（閲覧のみ）。':/conflict/.test(m)?'ほかの人の保存と重なったため、最新版を読み込み直します。':'保存できませんでした：'+m;
-}
-busy=false;render();
-}
-
-root.addEventListener('click',e=>{
-const b=e.target.closest('[data-act]');
-if(b){
-const a=b.dataset.act;
-if(a==='edit'){editing=true;note='';render();return}
-if(a==='done'){editing=false;note=dirty()?'未保存の変更があります。保存するには「編集する」から「保存」を押してください。':'';render();return}
-if(a==='save'){save();return}
-if(a==='undo'&&hist.length){S=JSON.parse(hist.pop());note='';render();return}
-if(a==='discard'){snap();S=JSON.parse(saved);note='';render();return}
-if(!editing)return;
-if(a==='head'){editHead();return}
-if(a==='lane'){editLane(+b.dataset.l);return}
-if(a==='notes'){editNotes();return}
-if(a==='addphase'){snap();S.items.push({p:'新しい段階',s:''});render();editItem(S.items.length-1);return}
-if(a==='addstep'){snap();S.items.push({id:newId(),l:1,t:'新しいステップ'});render();editItem(S.items.length-1);return}
-return;
-}
-if(!editing)return;
-const it=e.target.closest('[data-i]');
-if(it)editItem(+it.dataset.i);
-});
-root.addEventListener('keydown',e=>{
-if(!editing||(e.key!=='Enter'&&e.key!==' '))return;
-const t=e.target;
-if(t.matches('[data-i]')){e.preventDefault();editItem(+t.dataset.i)}
-else if(t.matches('.ed[data-act]')){e.preventDefault();t.click()}
-});
-dlg.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)act(b.dataset.d)});
-dlg.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();apply()}});
-dlg.addEventListener('close',()=>{cur=null});
-
-render();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
-window.addEventListener('load',draw);
-let tries=0;
-const hook=()=>{if(window.claude&&window.claude.use){window.claude.use('artifact').then(a=>{artifact=a;render()}).catch(()=>{});return}if(++tries<40)setTimeout(hook,250)};
-hook();
-}
-</script>
-</body>
-</html>
+</body></html>
